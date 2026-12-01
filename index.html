@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FísicaLab Fofo ✨ As Leis de Newton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Dock Flutuante de Acessibilidade (abre ao passar o mouse / mão) -->
+  <aside class="a11y-dock" id="a11y-dock" aria-label="Menu de acessibilidade">
+    <button type="button" class="a11y-trigger" aria-expanded="false" aria-controls="a11y-drawer" title="Passe o mouse para abrir a acessibilidade">
+      <span class="trigger-icon" aria-hidden="true"></span>
+      <span class="trigger-text">Acessibilidade</span>
+    </button>
+
+    <div class="a11y-drawer" id="a11y-drawer" role="group" aria-label="Controles de leitura e contraste">
+      <div class="drawer-header">
+        <span>✨ Ajustes de Leitura</span>
+        <span id="font-scale-display" class="font-indicator" aria-live="polite">100%</span>
+      </div>
+
+      <div class="drawer-buttons">
+        <button type="button" id="btn-font-dec" class="a11y-btn" aria-label="Diminuir tamanho da fonte" title="Diminuir letra">
+          A-
+        </button>
+        <button type="button" id="btn-uppercase" class="a11y-btn" aria-pressed="false" aria-label="Alternar letras maiúsculas" title="Alternar Caixa Alta (Aa / AA)">
+          Aa
+        </button>
+        <button type="button" id="btn-font-inc" class="a11y-btn" aria-label="Aumentar tamanho da fonte" title="Aumentar letra">
+          A+
+        </button>
+      </div>
+
+      <button type="button" id="btn-contrast" class="a11y-btn a11y-btn-wide" aria-pressed="false">
+        <span aria-hidden="true">🌓</span> Alto Contraste
+      </button>
+    </div>
+  </aside>
+
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-badge" aria-hidden="true">🪐</span>
+        <div>
+          <strong>FísicaLab</strong>
+          <small>Ciência fofa &amp; interativa</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#introducao">Início</a></li>
+          <li><a href="#leis">As 3 Leis</a></li>
+          <li><a href="#simulador">Laboratório</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Hero Interativo -->
+    <section id="introducao" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="tag">🍎 Dinâmica &amp; Movimento</span>
+          <h1>Descubra as Leis de Newton de um jeito leve!</h1>
+          <p class="lead">
+            Desde uma maçã caindo no jardim até foguetes viajando pelas estrelas, tudo segue três regrinhas mágicas descobertas por Isaac Newton em 1687.
+          </p>
+          <div class="hero-actions">
+            <a href="#simulador" class="btn btn-primary">🚀 Brincar no Simulador</a>
+            <button type="button" id="btn-apple-drop" class="btn btn-secondary">🍎 Derrubar Maçã</button>
+          </div>
+        </div>
+
+        <div class="hero-card" id="apple-garden" aria-label="Cartão interativo da fórmula fundamental">
+          <div class="garden-sky" aria-hidden="true">
+            <span class="cloud c1">☁️</span>
+            <span class="cloud c2">☁️</span>
+            <span id="falling-apple" class="apple-sprite">🍎</span>
+          </div>
+          <div class="formula-showcase">
+            <span class="formula-label">Fórmula Mágica da Dinâmica</span>
+            <div class="formula-math">F<sub>R</sub> = m · a</div>
+            <p>Força é igual à massa vezes a aceleração. Clique em "Derrubar Maçã" para testar a gravidade!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- As 3 Leis de Newton (Cards interativos que viram/expandem) -->
+    <section id="leis" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="tag">📚 Teoria Descomplicada</span>
+          <h2>As Três Leis do Movimento</h2>
+          <p>Clique em qualquer cartão para ver um exemplo fofo do dia a dia.</p>
+        </div>
+
+        <div class="laws-grid">
+          <article class="card law-card" tabindex="0">
+            <div class="card-top">
+              <span class="card-emoji" aria-hidden="true">🛋️</span>
+              <span class="card-number">1ª Lei</span>
+            </div>
+            <h3>Princípio da Inércia</h3>
+            <p>
+              Todo corpo gosta de continuar fazendo o que já está fazendo: se está paradinho, fica parado; se está andando reto, continua andando, a menos que uma força o empurre ou freie.
+            </p>
+            <div class="formula-pill">Se F<sub>R</sub> = 0 &rarr; v = constante</div>
+            <div class="example-box">
+              <strong>💡 Exemplo:</strong> Quando o carro freia de repente, seu bichinho de pelúcia no banco continua indo para frente por inércia!
+            </div>
+          </article>
+
+          <article class="card law-card" tabindex="0">
+            <div class="card-top">
+              <span class="card-emoji" aria-hidden="true">🛒</span>
+              <span class="card-number">2ª Lei</span>
+            </div>
+            <h3>Princípio Fundamental</h3>
+            <p>
+              Quanto maior a força que você faz, mais rápido o objeto acelera. E quanto mais pesado (maior massa) ele for, mais força você precisa para empurrá-lo!
+            </p>
+            <div class="formula-pill">F<sub>R</sub> = m · a</div>
+            <div class="example-box">
+              <strong>💡 Exemplo:</strong> Empurrar uma caixa vazia de brinquedos é super fácil, mas cheia de livros exige muito mais força.
+            </div>
+          </article>
+
+          <article class="card law-card" tabindex="0">
+            <div class="card-top">
+              <span class="card-emoji" aria-hidden="true">🚀</span>
+              <span class="card-number">3ª Lei</span>
+            </div>
+            <h3>Ação e Reação</h3>
+            <p>
+              Para cada empurrãozinho (ação) existe um empurrão de volta (reação) com a mesma força, na mesma direção, mas em sentido contrário e em corpos diferentes.
+            </p>
+            <div class="formula-pill">F<sub>AB</sub> = -F<sub>BA</sub></div>
+            <div class="example-box">
+              <strong>💡 Exemplo:</strong> Quando você solta uma bexiga cheia, o ar sai para trás (ação) e a bexiga voa para frente (reação)!
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulador Interativo -->
+    <section id="simulador" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="tag">🧪 Laboratório Interativo</span>
+          <h2>Simulador da 2ª Lei de Newton</h2>
+          <p>Mude o peso do bloquinho e a aceleração para ver ele passear na pista!</p>
+        </div>
+
+        <div class="sim-wrapper card">
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="input-massa">🧸 Massa do Bloquinho (m)</label>
+                <output id="out-massa" for="input-massa">10 kg</output>
+              </div>
+              <input type="range" id="input-massa" min="1" max="50" value="10" step="1" />
+              <small>Deixa o bloquinho mais leve ou mais grandão.</small>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="input-aceleracao">⚡ Aceleração (a)</label>
+                <output id="out-aceleracao" for="input-aceleracao">4 m/s²</output>
+              </div>
+              <input type="range" id="input-aceleracao" min="0" max="20" value="4" step="0.5" />
+              <small>Experimente zerar (0 m/s²) depois de embalar para ver a Inércia!</small>
+            </div>
+
+            <div class="result-panel" aria-live="polite">
+              <span class="result-title">Força Resultante</span>
+              <div class="result-value" id="out-forca">40.0 N</div>
+              <div class="result-sub">Velocidade: <strong id="out-velocidade">0.0 m/s</strong></div>
+            </div>
+
+            <div class="sim-buttons">
+              <button type="button" id="btn-sim-toggle" class="btn btn-primary">⏸️ Pausar</button>
+              <button type="button" id="btn-sim-reset" class="btn btn-secondary">🔄 Recomeçar</button>
+            </div>
+          </div>
+
+          <div class="sim-stage" aria-label="Animação do bloquinho na pista">
+            <div class="stage-hud">
+              <span>✨ Pista sem atrito</span>
+              <span id="stage-status">Acelerando!</span>
+            </div>
+
+            <div class="track-area">
+              <div id="sim-block" class="physics-block" style="width: 76px; height: 76px;">
+                <span class="block-face" aria-hidden="true">◕‿◕</span>
+                <span id="block-label">10 kg</span>
+                <div id="force-vector" class="force-vector" style="width: 60px;">
+                  <span id="vector-label">40 N</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="track-ground" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Interativo -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="tag">🎯 Desafio Rápido</span>
+          <h2>Quiz das Leis de Newton</h2>
+          <p>Teste o que você aprendeu e ganhe estrelinhas!</p>
+        </div>
+
+        <form id="quiz-form" class="quiz-list">
+          <fieldset class="card quiz-item">
+            <legend>1. Um bloquinho de 5 kg recebe uma força de 20 N sem atrito. Qual é a aceleração dele?</legend>
+            <div class="options-grid">
+              <label class="option-label">
+                <input type="radio" name="q1" value="a" />
+                <span>2 m/s²</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="q1" value="b" />
+                <span>4 m/s²</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="q1" value="c" />
+                <span>100 m/s²</span>
+              </label>
+            </div>
+            <p class="quiz-feedback" id="fb-q1" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="card quiz-item">
+            <legend>2. Por que as forças de ação e reação nunca se anulam?</legend>
+            <div class="options-grid">
+              <label class="option-label">
+                <input type="radio" name="q2" value="a" />
+                <span>Porque têm forças diferentes.</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="q2" value="b" />
+                <span>Porque agem em corpos diferentes.</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="q2" value="c" />
+                <span>Porque apontam para o mesmo lado.</span>
+              </label>
+            </div>
+            <p class="quiz-feedback" id="fb-q2" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="card quiz-item">
+            <legend>3. Se uma nave no espaço estiver viajando sem nenhuma força atuando sobre ela, o que acontece?</legend>
+            <div class="options-grid">
+              <label class="option-label">
+                <input type="radio" name="q3" value="a" />
+                <span>Ela vai parando devagarzinho.</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="q3" value="b" />
+                <span>Continua em linha reta com a mesma velocidade para sempre.</span>
+              </label>
+              <label class="option-label">
+                <input type="radio" name="q3" value="c" />
+                <span>Ela fica cada vez mais rápida sozinha.</span>
+              </label>
+            </div>
+            <p class="quiz-feedback" id="fb-q3" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary">🌟 Verificar Respostas</button>
+            <button type="button" id="btn-quiz-reset" class="btn btn-secondary">Limpar</button>
+            <div id="quiz-score" class="quiz-score" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>FísicaLab 🪐</strong> — Feito para aprender física com leveza e acessibilidade.</p>
+      <p>Passe o mouse no ícone <strong>♿</strong> no canto direito para abrir os ajustes de leitura!</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
